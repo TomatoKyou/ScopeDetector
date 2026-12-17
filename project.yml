@@ -1,0 +1,58 @@
+name: ScopeDetector
+options:
+  bundleIdPrefix: com.local
+  deploymentTarget:
+    iOS: "17.0"
+  xcodeVersion: "15.0"
+settings:
+  base:
+    SWIFT_VERSION: "5.9"
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "1"
+    DEVELOPMENT_TEAM: ""
+    CODE_SIGN_STYLE: Manual
+    CODE_SIGN_IDENTITY: ""
+    CODE_SIGNING_REQUIRED: "NO"
+    CODE_SIGNING_ALLOWED: "NO"
+
+targets:
+  ScopeDetector:
+    type: application
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources:
+      - path: ScopeDetector
+      - path: Shared
+    info:
+      path: ScopeDetector/Info.plist
+    entitlements:
+      path: ScopeDetector/ScopeDetector.entitlements
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.local.scopedetector
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        GENERATE_INFOPLIST_FILE: "NO"
+        TARGETED_DEVICE_FAMILY: "1,2"
+        SUPPORTS_MACCATALYST: "NO"
+    dependencies:
+      - target: BroadcastUploadExtension
+        embed: true
+
+  BroadcastUploadExtension:
+    type: app-extension
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources:
+      - path: BroadcastUploadExtension
+      - path: Shared
+    info:
+      path: BroadcastUploadExtension/Info.plist
+    entitlements:
+      path: BroadcastUploadExtension/BroadcastUploadExtension.entitlements
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.local.scopedetector.BroadcastUploadExtension
+        GENERATE_INFOPLIST_FILE: "NO"
+        APPLICATION_EXTENSION_API_ONLY: "YES"
+        SKIP_INSTALL: "YES"
+        TARGETED_DEVICE_FAMILY: "1,2"
