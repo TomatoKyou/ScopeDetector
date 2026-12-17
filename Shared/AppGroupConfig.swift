@@ -1,7 +1,7 @@
 import Foundation
 
-/// AltStore / SideStore / Sideloadly 等で再署名されて App Group ID が書き換わっても、
-/// 実行時に embedded.mobileprovision から実際のグループ ID を自動取得する。
+/// AltStore / SideStore / Sideloadly / SideInstaller 等で再署名されて
+/// App Group ID や Bundle ID が書き換わっても自動追従する設定解決ヘルパー
 enum AppGroupConfig {
     static let fallbackGroupID = "group.com.local.scopedetector"
 
@@ -12,11 +12,26 @@ enum AppGroupConfig {
         return fallbackGroupID
     }()
 
+    /// 実際に OS から共有コンテナを取得できるか（false の場合はメインアプリと拡張でデータ共有不可）
+    static var isSharedContainerAvailable: Bool {
+        FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: resolvedGroupID) != nil
+    }
+
     static var sharedDefaults: UserDefaults {
         UserDefaults(suiteName: resolvedGroupID) ?? .standard
     }
 
+    /// 実際にアプリ内 PlugIns にバンドルされた拡張の CFBundleIdentifier を読む
+    /// （サイドロード時の Bundle ID 書き換えにも確実に追従する）
     static var broadcastExtensionBundleID: String {
+        if let plugInsURL = Bundle.main.builtInPlugInsURL {
+            let extURL = plugInsURL.appendingPathComponent("BroadcastUploadExtension.appex")
+            if let extBundle = Bundle(url: extURL),
+               let id = extBundle.bundleIdentifier,
+               !id.isEmpty {
+                return id
+            }
+        }
         let base = Bundle.main.bundleIdentifier ?? "com.local.scopedetector"
         if base.hasSuffix(".BroadcastUploadExtension") {
             return base
