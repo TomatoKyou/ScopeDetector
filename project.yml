@@ -22,14 +22,16 @@ targets:
     deploymentTarget: "17.0"
     sources:
       - path: ScopeDetector
+        excludes:
+          - Info.plist
+          - ScopeDetector.entitlements
       - path: Shared
-    info:
-      path: ScopeDetector/Info.plist
     entitlements:
       path: ScopeDetector/ScopeDetector.entitlements
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.local.scopedetector
+        INFOPLIST_FILE: ScopeDetector/Info.plist
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         GENERATE_INFOPLIST_FILE: "NO"
         TARGETED_DEVICE_FAMILY: "1,2"
@@ -44,14 +46,16 @@ targets:
     deploymentTarget: "17.0"
     sources:
       - path: BroadcastUploadExtension
+        excludes:
+          - Info.plist
+          - BroadcastUploadExtension.entitlements
       - path: Shared
-    info:
-      path: BroadcastUploadExtension/Info.plist
     entitlements:
       path: BroadcastUploadExtension/BroadcastUploadExtension.entitlements
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.local.scopedetector.BroadcastUploadExtension
+        INFOPLIST_FILE: BroadcastUploadExtension/Info.plist
         GENERATE_INFOPLIST_FILE: "NO"
         APPLICATION_EXTENSION_API_ONLY: "YES"
         SKIP_INSTALL: "YES"
