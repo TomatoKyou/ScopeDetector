@@ -22,27 +22,26 @@ final class OCREngine {
     func cropROI(
         pixelBuffer: CVPixelBuffer,
         orientation: CGImagePropertyOrientation,
-        roi: NormalizedRect
+        roi: NormalizedRect,
+        maxSide: CGFloat = 640
     ) -> CGImage? {
         let baseImage = CIImage(cvPixelBuffer: pixelBuffer)
         let oriented = baseImage.oriented(orientation)
-        return cropROI(ciImage: oriented, roi: roi)
+        return cropROI(ciImage: oriented, roi: roi, maxSide: maxSide)
     }
 
-    func cropROI(cgImage: CGImage, roi: NormalizedRect) -> CGImage? {
+    func cropROI(cgImage: CGImage, roi: NormalizedRect, maxSide: CGFloat = 1280) -> CGImage? {
         let ciImage = CIImage(cgImage: cgImage)
-        return cropROI(ciImage: ciImage, roi: roi)
+        return cropROI(ciImage: ciImage, roi: roi, maxSide: maxSide)
     }
 
-    private func cropROI(ciImage: CIImage, roi: NormalizedRect) -> CGImage? {
+    private func cropROI(ciImage: CIImage, roi: NormalizedRect, maxSide: CGFloat) -> CGImage? {
         let cropRect = roi.toCoreImageRect(in: ciImage.extent)
         guard !cropRect.isEmpty, cropRect.width >= 4, cropRect.height >= 4 else {
             return nil
         }
 
         let cropped = ciImage.cropped(to: cropRect)
-
-        let maxSide: CGFloat = 1280
         let longest = max(cropped.extent.width, cropped.extent.height)
         let finalImage: CIImage
         if longest > maxSide {
