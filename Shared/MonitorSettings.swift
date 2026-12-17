@@ -61,7 +61,7 @@ struct MonitorSettings: Codable, Equatable, Sendable {
     var confirmFrames: Int = 1
     var cooldownSeconds: Double = 30.0
     var minMatchSimilarity: Double = 0.80
-    var recognitionMode: OCRRecognitionMode = .accurate
+    var recognitionMode: OCRRecognitionMode = .fast
 
     static let defaultSettings = MonitorSettings()
 
