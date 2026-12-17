@@ -152,6 +152,17 @@ struct MonitorView: View {
                     .foregroundStyle(.secondary)
                     .multilineTextAlignment(.trailing)
             }
+            LabeledContent("共有コンテナ") {
+                Text(AppGroupConfig.isSharedContainerAvailable ? "利用可能" : "未接続（再署名を確認）")
+                    .font(.footnote)
+                    .foregroundStyle(AppGroupConfig.isSharedContainerAvailable ? .green : .red)
+            }
+            LabeledContent("拡張 Bundle ID") {
+                Text(AppGroupConfig.broadcastExtensionBundleID)
+                    .font(.system(.caption2, design: .monospaced))
+                    .foregroundStyle(.secondary)
+                    .multilineTextAlignment(.trailing)
+            }
         } header: {
             Text("診断情報")
         } footer: {
